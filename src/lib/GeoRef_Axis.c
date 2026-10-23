@@ -13,11 +13,11 @@ void GeoRef_GridGetExpanded(
     switch (Ref->GRTYP[0]) {
         case 'A':
         case 'G':
-            f77name(ez_xpngdag2)(zout, zin, &Ref->NX, &Ref->NY, &Ref->j1, &Ref->j2, &Ref->RPNHead.ig1, &Opt->Symmetric);
+            f77name(georef_xpngdag2)(zout, zin, &Ref->NX, &Ref->NY, &Ref->j1, &Ref->j2, &Ref->RPNHead.ig1, &Opt->Symmetric);
             break;
 
         case 'B':
-            f77name(ez_xpngdb2)(zout, zin, &Ref->NX, &Ref->NY, &Ref->j1, &Ref->j2, &Ref->RPNHead.ig1, &Opt->Symmetric);
+            f77name(georef_xpngdb2)(zout, zin, &Ref->NX, &Ref->NY, &Ref->j1, &Ref->j2, &Ref->RPNHead.ig1, &Opt->Symmetric);
             break;
 
         default:
@@ -39,7 +39,7 @@ void GeoRef_AxisCalcNewtonCoeff(TGeoRef* Ref) {
 
         Ref->NCX = (float *) malloc(nni*6*sizeof(float));
         Ref->NCY = (float *) malloc(nnj*6*sizeof(float));
-        f77name(ez8_nwtncof)(Ref->NCX, Ref->NCY, Ref->AX, Ref->AY, &Ref->NX, &Ref->NY, &Ref->i1, &Ref->i2, &Ref->j1, &Ref->j2, &Ref->Extension);
+        f77name(georef_nwtncof)(Ref->NCX, Ref->NCY, Ref->AX, Ref->AY, &Ref->NX, &Ref->NY, &Ref->i1, &Ref->i2, &Ref->j1, &Ref->j2, &Ref->Extension);
     }
 }
 
@@ -193,7 +193,7 @@ void GeoRef_AxisDefine(
                 case GRID_GLOBAL: {
                     Ref->AY = (double*) malloc(Ref->NY * sizeof(double));
                     double * const temp = (double*) malloc(Ref->NY * sizeof(double));
-                    f77name(ez_glat)(Ref->AY, temp, &Ref->NY, &zero);
+                    f77name(georef_glat)(Ref->AY, temp, &Ref->NY, &zero);
                     free(temp);
                     break;
                 }
@@ -203,7 +203,7 @@ void GeoRef_AxisDefine(
                     int32_t deuxnj = 2 * Ref->NY;
                     Ref->AY = (double*) malloc(deuxnj * sizeof(double));
                     double * const temp = (double*) malloc(deuxnj * sizeof(double));
-                    f77name(ez_glat)(Ref->AY, temp, &deuxnj, &zero);
+                    f77name(georef_glat)(Ref->AY, temp, &deuxnj, &zero);
                     free(temp);
                     break;
                 }

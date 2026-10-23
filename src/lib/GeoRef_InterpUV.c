@@ -2,9 +2,9 @@
 #include "GeoRef.h"
 #include "GeoRef_f.h"
 
-void c_ezgfwfllw8(float *uullout,float *vvllout,double *Lat,double *Lon,double *xlatingf,double *xloningf,int32_t *ni,int32_t *nj,char *grtyp,int32_t *ig1,int32_t *ig2,int32_t *ig3,int32_t *ig4);
-void c_ezllwfgfw8(float *uullout,float *vvllout,double *Lat,double *Lon,double *xlatingf,double *xloningf,int32_t *ni,int32_t *nj,char *grtyp,int32_t *ig1,int32_t *ig2,int32_t *ig3,int32_t *ig4);
-void c_ezllwfgff8(float *uullout,float *vvllout,double *Lat,double *Lon,double *xlatingf,double *xloningf,int32_t *ni,int32_t *nj,char *grtyp,int32_t *ig1,int32_t *ig2,int32_t *ig3,int32_t *ig4);
+void c_georef_gfwfllw8(float *uullout,float *vvllout,double *Lat,double *Lon,double *xlatingf,double *xloningf,int32_t *ni,int32_t *nj,char *grtyp,int32_t *ig1,int32_t *ig2,int32_t *ig3,int32_t *ig4);
+void c_georef_llwfgfw8(float *uullout,float *vvllout,double *Lat,double *Lon,double *xlatingf,double *xloningf,int32_t *ni,int32_t *nj,char *grtyp,int32_t *ig1,int32_t *ig2,int32_t *ig3,int32_t *ig4);
+void c_georef_llwfgff8(float *uullout,float *vvllout,double *Lat,double *Lon,double *xlatingf,double *xloningf,int32_t *ni,int32_t *nj,char *grtyp,int32_t *ig1,int32_t *ig2,int32_t *ig3,int32_t *ig4);
 
 /**----------------------------------------------------------------------------
  * @brief  Interpolates vectorial component values between 2 georeferences
@@ -596,7 +596,7 @@ int32_t GeoRef_WD2UV(TGeoRef *Ref,float *uuout,float *vvout,float *spdin,float *
          lat_true=(double *)(malloc(2*Nb*sizeof(double)));
          lon_true=&lat_true[Nb];
          GeoRef_RotateXY(lat_true,lon_true,Lon,Lat,ni,Ref->RPNHeadExt.xg1,Ref->RPNHeadExt.xg2,Ref->RPNHeadExt.xg3,Ref->RPNHeadExt.xg4);
-         c_ezgfwfllw8(uuout,vvout,Lat,Lon,lat_true,lon_true,&ni,&nj,Ref->GRTYP,&Ref->RPNHead.ig1,&Ref->RPNHead.ig2,&Ref->RPNHead.ig3,&Ref->RPNHead.ig4);
+         c_georef_gfwfllw8(uuout,vvout,Lat,Lon,lat_true,lon_true,&ni,&nj,Ref->GRTYP,&Ref->RPNHead.ig1,&Ref->RPNHead.ig2,&Ref->RPNHead.ig3,&Ref->RPNHead.ig4);
          free(lat_true);
          return(0);
          break;
@@ -609,18 +609,18 @@ int32_t GeoRef_WD2UV(TGeoRef *Ref,float *uuout,float *vvout,float *spdin,float *
                lat_true=(double *)(malloc(2*Nb*sizeof(double)));
                lon_true=&lat_true[Nb];
                GeoRef_RotateXY(Lat,Lon,lon_true,lat_true,ni,Ref->RPNHeadExt.xgref1,Ref->RPNHeadExt.xgref2,Ref->RPNHeadExt.xgref3,Ref->RPNHeadExt.xgref4);
-               c_ezgfwfllw8(uuout,vvout,Lat,Lon,lat_true,lon_true,&ni,&nj,Ref->RPNHeadExt.grref,&Ref->RPNHeadExt.igref1,&Ref->RPNHeadExt.igref2,&Ref->RPNHeadExt.igref3,&Ref->RPNHeadExt.igref4);
+               c_georef_gfwfllw8(uuout,vvout,Lat,Lon,lat_true,lon_true,&ni,&nj,Ref->RPNHeadExt.grref,&Ref->RPNHeadExt.igref1,&Ref->RPNHeadExt.igref2,&Ref->RPNHeadExt.igref3,&Ref->RPNHeadExt.igref4);
                free(lat_true);
                return(0);
                break;
 
             default:
-               f77name(ez8_gdwfllw)(uuout,vvout,Lon,&ni,&nj,Ref->RPNHeadExt.grref,&Ref->RPNHeadExt.igref1,&Ref->RPNHeadExt.igref2,&Ref->RPNHeadExt.igref3,&Ref->RPNHeadExt.igref4, 1);
+               f77name(georef_gdwfllw)(uuout,vvout,Lon,&ni,&nj,Ref->RPNHeadExt.grref,&Ref->RPNHeadExt.igref1,&Ref->RPNHeadExt.igref2,&Ref->RPNHeadExt.igref3,&Ref->RPNHeadExt.igref4, 1);
                break;
          }
 
       default:
-         f77name(ez8_gdwfllw)(uuout,vvout,Lon,&ni,&nj,Ref->GRTYP,&Ref->RPNHead.ig1,&Ref->RPNHead.ig2,&Ref->RPNHead.ig3,&Ref->RPNHead.ig4, 1);
+         f77name(georef_gdwfllw)(uuout,vvout,Lon,&ni,&nj,Ref->GRTYP,&Ref->RPNHead.ig1,&Ref->RPNHead.ig2,&Ref->RPNHead.ig3,&Ref->RPNHead.ig4, 1);
          break;
    }
 
@@ -668,7 +668,7 @@ int32_t GeoRef_UV2WD(TGeoRef *Ref,float *spdout,float *wdout,float *uuin,float *
          lat_rot=(double *)(malloc(2*Nb*sizeof(double)));
          lon_rot=&lat_rot[Nb];
          GeoRef_RotateXY(Lat,Lon,lon_rot,lat_rot,ni,Ref->RPNHeadExt.xg1,Ref->RPNHeadExt.xg2,Ref->RPNHeadExt.xg3,Ref->RPNHeadExt.xg4);
-         c_ezllwfgfw8(spdout,wdout,Lat,Lon,lat_rot,lon_rot,&ni,&nj,Ref->GRTYP,&Ref->RPNHead.ig1,&Ref->RPNHead.ig2,&Ref->RPNHead.ig3,&Ref->RPNHead.ig4);
+         c_georef_llwfgfw8(spdout,wdout,Lat,Lon,lat_rot,lon_rot,&ni,&nj,Ref->GRTYP,&Ref->RPNHead.ig1,&Ref->RPNHead.ig2,&Ref->RPNHead.ig3,&Ref->RPNHead.ig4);
          free(lat_rot);
          return(0);
          break;
@@ -681,19 +681,19 @@ int32_t GeoRef_UV2WD(TGeoRef *Ref,float *spdout,float *wdout,float *uuin,float *
                lat_rot=(double *)(malloc(2*Nb*sizeof(double)));
                lon_rot=&lat_rot[Nb];
 	            GeoRef_RotateXY(Lat,Lon,lon_rot,lat_rot,ni,Ref->RPNHeadExt.xgref1,Ref->RPNHeadExt.xgref2,Ref->RPNHeadExt.xgref3,Ref->RPNHeadExt.xgref4);
-	            c_ezllwfgfw8(spdout,wdout,Lat,Lon,lat_rot,lon_rot,&ni,&nj,Ref->RPNHeadExt.grref,&Ref->RPNHeadExt.igref1,&Ref->RPNHeadExt.igref2,&Ref->RPNHeadExt.igref3,&Ref->RPNHeadExt.igref4);
+	            c_georef_llwfgfw8(spdout,wdout,Lat,Lon,lat_rot,lon_rot,&ni,&nj,Ref->RPNHeadExt.grref,&Ref->RPNHeadExt.igref1,&Ref->RPNHeadExt.igref2,&Ref->RPNHeadExt.igref3,&Ref->RPNHeadExt.igref4);
 	            free(lat_rot);
 	            return(0);
 	            break;
 
 	         default:
-	            f77name(ez8_llwfgdw)(spdout,wdout,Lon,&ni,&nj,Ref->RPNHeadExt.grref,&Ref->RPNHeadExt.igref1,&Ref->RPNHeadExt.igref2,&Ref->RPNHeadExt.igref3,&Ref->RPNHeadExt.igref4,1);
+	            f77name(georef_llwfgdw)(spdout,wdout,Lon,&ni,&nj,Ref->RPNHeadExt.grref,&Ref->RPNHeadExt.igref1,&Ref->RPNHeadExt.igref2,&Ref->RPNHeadExt.igref3,&Ref->RPNHeadExt.igref4,1);
 	            break;
 	      }
          break;
 
       default:
-         f77name(ez8_llwfgdw)(spdout,wdout,Lon,&ni,&nj,Ref->GRTYP,&Ref->RPNHead.ig1,&Ref->RPNHead.ig2,&Ref->RPNHead.ig3,&Ref->RPNHead.ig4,1);
+         f77name(georef_llwfgdw)(spdout,wdout,Lon,&ni,&nj,Ref->GRTYP,&Ref->RPNHead.ig1,&Ref->RPNHead.ig2,&Ref->RPNHead.ig3,&Ref->RPNHead.ig4,1);
          break;
    }
 
@@ -741,7 +741,7 @@ int32_t GeoRef_UV2UV(TGeoRef *Ref,float *uullout,float *vvllout,float *uuin,floa
          lat_rot = (double*)malloc(2*Nb*sizeof(double));
          lon_rot = &lat_rot[Nb];
          GeoRef_RotateXY(Lat,Lon,lon_rot,lat_rot,ni,Ref->RPNHeadExt.xg1,Ref->RPNHeadExt.xg2,Ref->RPNHeadExt.xg3,Ref->RPNHeadExt.xg4);
-         c_ezllwfgff8(uullout,vvllout,Lat,Lon,lat_rot,lon_rot,&ni,&nj,Ref->GRTYP,&Ref->RPNHead.ig1,&Ref->RPNHead.ig2,&Ref->RPNHead.ig3,&Ref->RPNHead.ig4);
+         c_georef_llwfgff8(uullout,vvllout,Lat,Lon,lat_rot,lon_rot,&ni,&nj,Ref->GRTYP,&Ref->RPNHead.ig1,&Ref->RPNHead.ig2,&Ref->RPNHead.ig3,&Ref->RPNHead.ig4);
          free(lat_rot);
          return(TRUE);
          break;
@@ -754,7 +754,7 @@ int32_t GeoRef_UV2UV(TGeoRef *Ref,float *uullout,float *vvllout,float *uuin,floa
                lat_rot = (double*)malloc(2*Nb*sizeof(double));
                lon_rot = &lat_rot[Nb];
 	            GeoRef_RotateXY(Lat,Lon,lon_rot,lat_rot,ni,Ref->RPNHeadExt.xgref1,Ref->RPNHeadExt.xgref2,Ref->RPNHeadExt.xgref3,Ref->RPNHeadExt.xgref4);
-               c_ezllwfgff8(uullout,vvllout,Lat,Lon,lat_rot,lon_rot,&ni,&nj,Ref->RPNHeadExt.grref,&Ref->RPNHeadExt.igref1,&Ref->RPNHeadExt.igref2,&Ref->RPNHeadExt.igref3,&Ref->RPNHeadExt.igref4);
+               c_georef_llwfgff8(uullout,vvllout,Lat,Lon,lat_rot,lon_rot,&ni,&nj,Ref->RPNHeadExt.grref,&Ref->RPNHeadExt.igref1,&Ref->RPNHeadExt.igref2,&Ref->RPNHeadExt.igref3,&Ref->RPNHeadExt.igref4);
                free(lat_rot);
                return 0;
                break;
@@ -778,7 +778,7 @@ int32_t GeoRef_UV2UV(TGeoRef *Ref,float *uullout,float *vvllout,float *uuin,floa
     latin, lonin sont les latlons vraies
     xlatingf, xloningf sont les latlons sur la grille tournee
   */
-void c_ezgfwfllw8(float *uullout,float *vvllout,double *Lat,double *Lon,double *xlatingf,double *xloningf,int32_t *ni,int32_t *nj,char *grtyp,int32_t *ig1,int32_t *ig2,int32_t *ig3,int32_t *ig4) {
+void c_georef_gfwfllw8(float *uullout,float *vvllout,double *Lat,double *Lon,double *xlatingf,double *xloningf,int32_t *ni,int32_t *nj,char *grtyp,int32_t *ig1,int32_t *ig2,int32_t *ig3,int32_t *ig4) {
 
    int32_t zero = 0;
    int32_t npts = *ni * *nj;
@@ -791,12 +791,12 @@ void c_ezgfwfllw8(float *uullout,float *vvllout,double *Lat,double *Lon,double *
    xyz    = &uvcart[3*npts];
 
    f77name(cigaxg)(grtyp, &xlat1, &xlon1, &xlat2, &xlon2, ig1, ig2, ig3, ig4,1);
-   f77name(ez_crot)(r, ri, &xlon1, &xlat1, &xlon2, &xlat2);
+   f77name(georef_crot)(r, ri, &xlon1, &xlat1, &xlon2, &xlat2);
    grtypl[0] = 'L';
-   f77name(ez8_gdwfllw)(uullout,vvllout,Lon,ni,nj,grtypl, &zero, &zero, &zero, &zero, 1);
-   f77name(ez8_uvacart)(xyz, uullout, vvllout, Lon, Lat, ni, nj);
-   f77name(ez8_mxm)(r, &trois, xyz, &trois, uvcart, &npts);
-   f77name(ez8_cartauv)(uullout, vvllout, uvcart, xloningf, xlatingf, ni, nj);
+   f77name(georef_gdwfllw)(uullout,vvllout,Lon,ni,nj,grtypl, &zero, &zero, &zero, &zero, 1);
+   f77name(georef_uvacart)(xyz, uullout, vvllout, Lon, Lat, ni, nj);
+   f77name(georef_mxm)(r, &trois, xyz, &trois, uvcart, &npts);
+   f77name(georef_cartauv)(uullout, vvllout, uvcart, xloningf, xlatingf, ni, nj);
 
    free(uvcart);
 }
@@ -808,7 +808,7 @@ void c_ezgfwfllw8(float *uullout,float *vvllout,double *Lat,double *Lon,double *
     latin, lonin sont les latlons vraies
     xlatingf, xloningf sont les latlons sur la grille tournee
   */
-void c_ezllwfgfw8(float *uullout,float *vvllout,double *Lat,double *Lon,double *xlatingf,double *xloningf,int32_t *ni,int32_t *nj,char *grtyp,int32_t *ig1,int32_t *ig2,int32_t *ig3,int32_t *ig4) {
+void c_georef_llwfgfw8(float *uullout,float *vvllout,double *Lat,double *Lon,double *xlatingf,double *xloningf,int32_t *ni,int32_t *nj,char *grtyp,int32_t *ig1,int32_t *ig2,int32_t *ig3,int32_t *ig4) {
 
    int32_t zero = 0;
    int32_t npts = *ni * *nj;
@@ -821,12 +821,12 @@ void c_ezllwfgfw8(float *uullout,float *vvllout,double *Lat,double *Lon,double *
    xyz    = &uvcart[3*npts];
 
    f77name(cigaxg)(grtyp, &xlat1, &xlon1, &xlat2, &xlon2, ig1, ig2, ig3, ig4,1);
-   f77name(ez_crot)(r, ri, &xlon1, &xlat1, &xlon2, &xlat2);
-   f77name(ez8_uvacart)(xyz, uullout, vvllout, xloningf, xlatingf, ni, nj);
-   f77name(ez8_mxm)(ri, &trois, xyz, &trois, uvcart, &npts);
-   f77name(ez8_cartauv)(uullout, vvllout, uvcart, Lon, Lat, ni, nj);
+   f77name(georef_crot)(r, ri, &xlon1, &xlat1, &xlon2, &xlat2);
+   f77name(georef_uvacart)(xyz, uullout, vvllout, xloningf, xlatingf, ni, nj);
+   f77name(georef_mxm)(ri, &trois, xyz, &trois, uvcart, &npts);
+   f77name(georef_cartauv)(uullout, vvllout, uvcart, Lon, Lat, ni, nj);
    grtypl[0] = 'L';
-   f77name(ez8_llwfgdw)(uullout,vvllout,xloningf,ni,nj,grtypl,&zero,&zero,&zero,&zero,1);
+   f77name(georef_llwfgdw)(uullout,vvllout,xloningf,ni,nj,grtypl,&zero,&zero,&zero,&zero,1);
 
    free(uvcart);
 }
@@ -838,7 +838,7 @@ void c_ezllwfgfw8(float *uullout,float *vvllout,double *Lat,double *Lon,double *
     latin, lonin sont les latlons vraies
     xlatingf, xloningf sont les latlons sur la grille tournee
   */
-void c_ezllwfgff8(float *uullout,float *vvllout,double *Lat,double *Lon,double *xlatingf,double *xloningf,int32_t *ni,int32_t *nj,char *grtyp,int32_t *ig1,int32_t *ig2,int32_t *ig3,int32_t *ig4) {
+void c_georef_llwfgff8(float *uullout,float *vvllout,double *Lat,double *Lon,double *xlatingf,double *xloningf,int32_t *ni,int32_t *nj,char *grtyp,int32_t *ig1,int32_t *ig2,int32_t *ig3,int32_t *ig4) {
 
    int32_t npts = *ni * *nj;
    int32_t trois = 3;
@@ -849,10 +849,10 @@ void c_ezllwfgff8(float *uullout,float *vvllout,double *Lat,double *Lon,double *
    xyz    = &uvcart[3*npts];
 
    f77name(cigaxg)(grtyp, &xlat1, &xlon1, &xlat2, &xlon2, ig1, ig2, ig3, ig4,1);
-   f77name(ez_crot)(r, ri, &xlon1, &xlat1, &xlon2, &xlat2);
-   f77name(ez8_uvacart)(xyz, uullout, vvllout, xloningf, xlatingf, ni, nj);
-   f77name(ez8_mxm)(ri, &trois, xyz, &trois, uvcart, &npts);
-   f77name(ez8_cartauv)(uullout, vvllout, uvcart, Lon, Lat, ni, nj);
+   f77name(georef_crot)(r, ri, &xlon1, &xlat1, &xlon2, &xlat2);
+   f77name(georef_uvacart)(xyz, uullout, vvllout, xloningf, xlatingf, ni, nj);
+   f77name(georef_mxm)(ri, &trois, xyz, &trois, uvcart, &npts);
+   f77name(georef_cartauv)(uullout, vvllout, uvcart, Lon, Lat, ni, nj);
 
    free(uvcart);
 }

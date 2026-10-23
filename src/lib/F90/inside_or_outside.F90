@@ -1,4 +1,4 @@
-subroutine ez_uvfllc2d(u, v, x, y, x0, y0, x1, y1, x2, y2, x3, y3)
+subroutine georef_uvfllc2d(u, v, x, y, x0, y0, x1, y1, x2, y2, x3, y3)
    implicit none
    real :: u, v, x, y
 
@@ -48,31 +48,31 @@ subroutine ez_uvfllc2d(u, v, x, y, x0, y0, x1, y1, x2, y2, x3, y3)
       v = -1.0
    endif
 
-   end subroutine ez_uvfllc2d
+   end subroutine georef_uvfllc2d
    
-   logical function pt_in_quad(x,y,x1,y1,x2,y2,x3,y3,x4,y4)
+   logical function georef_pt_in_quad(x,y,x1,y1,x2,y2,x3,y3,x4,y4)
    implicit none
 
    real x,y,x1,y1,x2,y2,x3,y3,x4,y4
    logical pt_in_triangle
    external pt_in_triangle
 
-   pt_in_quad = .false.
+   georef_pt_in_quad = .false.
    if (pt_in_triangle(x,y,x1,y1,x2,y2,x3,y3)) then
-      pt_in_quad = .true.
+      georef_pt_in_quad = .true.
    else
-      pt_in_quad = pt_in_triangle(x,y,x1,y1,x3,y3,x4,y4)
+      georef_pt_in_quad = pt_in_triangle(x,y,x1,y1,x3,y3,x4,y4)
    endif
 
    return
-   end function pt_in_quad
+   end function georef_pt_in_quad
 
-   logical function pt_in_triangle(x,y,x1,y1,x2,y2,x3,y3)
+   logical function georef_pt_in_triangle(x,y,x1,y1,x2,y2,x3,y3)
    implicit none
 
    real x,y,x1,y1,x2,y2,x3,y3
    real a,b,c,d, det, lambda1, lambda2, lambda3
-   pt_in_triangle = .false.
+   georef_pt_in_triangle = .false.
 
    a = x1 - x3
    b = x2 - x3
@@ -92,14 +92,14 @@ subroutine ez_uvfllc2d(u, v, x, y, x0, y0, x1, y1, x2, y2, x3, y3)
    else if (lambda3 < 0.0 .or. lambda3 > 1.0) then
       return
    else
-      pt_in_triangle =  .true.
+      georef_pt_in_triangle =  .true.
    endif
 
    return
-   end function pt_in_triangle
+   end function georef_pt_in_triangle
 
 
-   subroutine inside_or_outside(masque,x, y, out_lat,out_lon, gdin_lat, gdin_lon, ni_src, nj_src, wgts, idxs, num_wgts)
+   subroutine georef_inside_or_outside(masque,x, y, out_lat,out_lon, gdin_lat, gdin_lon, ni_src, nj_src, wgts, idxs, num_wgts)
    implicit none
 
    integer :: masque, ni_src, nj_src, num_wgts
@@ -176,4 +176,4 @@ subroutine ez_uvfllc2d(u, v, x, y, x0, y0, x1, y1, x2, y2, x3, y3)
 
    return
 
-   end subroutine inside_or_outside
+   end subroutine georef_inside_or_outside

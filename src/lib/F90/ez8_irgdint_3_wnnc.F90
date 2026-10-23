@@ -1,4 +1,4 @@
-      subroutine ez8_irgdint_3_wnnc(zo,px,py,npts,z,ni,j1,j2,ax,ay,wrap)
+      subroutine georef_irgdint_3_wnnc(zo,px,py,npts,z,ni,j1,j2,ax,ay,wrap)
       implicit none
 !*******
 !     Auteur: Y.Chartier, drpn

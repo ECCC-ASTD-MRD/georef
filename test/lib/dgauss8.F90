@@ -1,4 +1,4 @@
-program test_dgauss8
+program test_georef_dgauss
   use iso_fortran_env
   use, intrinsic :: ieee_arithmetic
   implicit none
@@ -7,7 +7,7 @@ program test_dgauss8
   integer :: i
   real(kind = real64), dimension(nroots) :: roots
 
-  call dgauss8(nroots, roots, 0)
+  call georef_dgauss(nroots, roots, 0)
 
 !   print *, "Nodes (x):"
 !   do i = 1, nroots
@@ -22,4 +22,4 @@ program test_dgauss8
   end if
 
 
-end program test_dgauss8
+end program test_georef_dgauss

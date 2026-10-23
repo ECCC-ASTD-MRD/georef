@@ -205,7 +205,7 @@ int32_t GeoRef_CalcLL(TGeoRef* Ref) {
                }
             }
 
-            f77name(ez8_vtllfxy)(Ref->Lat,Ref->Lon,xp,yp,&Ref->RPNHeadExt.xg3, &Ref->RPNHeadExt.xg4,&Ref->RPNHeadExt.xg1,&Ref->RPNHeadExt.xg2,&ni,&nj,&npts);
+            f77name(georef_vtllfxy)(Ref->Lat,Ref->Lon,xp,yp,&Ref->RPNHeadExt.xg3, &Ref->RPNHeadExt.xg4,&Ref->RPNHeadExt.xg1,&Ref->RPNHeadExt.xg2,&ni,&nj,&npts);
             free(xp);
             break;
 
@@ -293,7 +293,7 @@ int32_t GeoRef_CalcLL(TGeoRef* Ref) {
             switch (Ref->RPNHeadExt.grref[0]) {
 	            case 'N':
 	            case 'S':
-	               f77name(ez8_vllfxy)(Ref->Lat,Ref->Lon,Ref->Lon,Ref->Lat,&ni,&nj,&Ref->RPNHeadExt.xgref3,&Ref->RPNHeadExt.xgref4,&Ref->RPNHeadExt.xgref1, &Ref->RPNHeadExt.xgref2, &Ref->Hemi);
+	               f77name(georef_vllfxy)(Ref->Lat,Ref->Lon,Ref->Lon,Ref->Lat,&ni,&nj,&Ref->RPNHeadExt.xgref3,&Ref->RPNHeadExt.xgref4,&Ref->RPNHeadExt.xgref1, &Ref->RPNHeadExt.xgref2, &Ref->Hemi);
                   break;
 
                case 'L':
@@ -334,7 +334,7 @@ int32_t GeoRef_CalcLL(TGeoRef* Ref) {
                   k++;
                }
             }
-            f77name(ez8_llflamb)(Ref->Lat,Ref->Lon,xp,yp,&npts,Ref->GRTYP,&Ref->RPNHead.ig1,&Ref->RPNHead.ig2,&Ref->RPNHead.ig3,&Ref->RPNHead.ig4);
+            f77name(georef_llflamb)(Ref->Lat,Ref->Lon,xp,yp,&npts,Ref->GRTYP,&Ref->RPNHead.ig1,&Ref->RPNHead.ig2,&Ref->RPNHead.ig3,&Ref->RPNHead.ig4);
             break;
       }
 

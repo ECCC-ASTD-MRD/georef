@@ -1,5 +1,5 @@
 
-      subroutine ez8_rgdint_1(zo,px,py,npts,z,ni,j1,j2,wrap,nodata)
+      subroutine georef_rgdint_1(zo,px,py,npts,z,ni,j1,j2,wrap,nodata)
          implicit none
          
          integer npts,ni,j1,j2,wrap,i,j,n,limite,iplus1
@@ -40,7 +40,7 @@
          return 
       end
 
-      subroutine ez8_rgd_index_1(index,px,py,npts,ni,j1,j2,wrap)
+      subroutine georef_rgd_index_1(index,px,py,npts,ni,j1,j2,wrap)
          implicit none
          
          integer       npts,ni,j1,j2,wrap,i,j,n,limite,iplus1
@@ -77,7 +77,7 @@
       return 
       end
 
-      subroutine ez8_apply_1(index,zo,npts,z,ni,j1,j2,nodata)
+      subroutine georef_apply_1(index,zo,npts,z,ni,j1,j2,nodata)
          implicit none
          
          integer       npts,ni,j1,j2,i,j,n,iplus1,jplus1

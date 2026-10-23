@@ -1,4 +1,4 @@
-      subroutine ez8_llflamb(xlat,xlon,x,y,npts,grtyp,ig1,ig2,ig3,ig4)
+      subroutine georef_llflamb(xlat,xlon,x,y,npts,grtyp,ig1,ig2,ig3,ig4)
       implicit none
       integer npts
       real(kind=8) xlat(npts),xlon(npts)

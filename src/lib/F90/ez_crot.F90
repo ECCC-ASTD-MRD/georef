@@ -19,7 +19,7 @@
 !>    rotated coordinate system
 !>
 !> @date 1990
-      subroutine ez_crot( r, ri, lon1, lat1, lon2, lat2 )
+      subroutine georef_crot( r, ri, lon1, lat1, lon2, lat2 )
       implicit none
       real, intent(out) :: r(3,3), ri(3,3)
       real, intent(in) :: lon1, lat1, lon2, lat2

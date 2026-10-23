@@ -1,5 +1,5 @@
 
-      subroutine ez8_irgdint_1(zo,px,py,npts,z,ni,j1,j2,ax,ay,wrap,nodata)
+      subroutine georef_irgdint_1(zo,px,py,npts,z,ni,j1,j2,ax,ay,wrap,nodata)
          implicit none
 
          integer       npts,ni,wrap,limite
@@ -56,7 +56,7 @@
       return
       end
 
-      subroutine ez8_irgd_index_1(index,px,py,npts,ni,j1,j2,ax,ay,wrap)
+      subroutine georef_irgd_index_1(index,px,py,npts,ni,j1,j2,ax,ay,wrap)
          implicit none
 
          integer       npts,ni,wrap,limite

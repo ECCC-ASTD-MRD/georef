@@ -1,4 +1,4 @@
-   subroutine ez8_nwtncof(cx,cy,ax,ay,ni,nj,i1,i2,j1,j2,extension)
+   subroutine georef_nwtncof(cx,cy,ax,ay,ni,nj,i1,i2,j1,j2,extension)
 !*******
 !     Auteur: Y. Chartier, drpn
 !     Fevrier 1991
@@ -158,7 +158,7 @@
       cx(ni,6) = 1. / (x4-x3)
    endif
    return
-   end subroutine ez8_nwtncof
+   end subroutine georef_nwtncof
 
 !********************************************************************
 !**

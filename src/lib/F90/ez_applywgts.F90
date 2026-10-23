@@ -1,4 +1,4 @@
-   subroutine ez_applywgts(outfld, wts, idxs, infld, masque, ni_src, nj_src, ni_dst, nj_dst, n_wts, nodata)
+   subroutine georef_applywgts(outfld, wts, idxs, infld, masque, ni_src, nj_src, ni_dst, nj_dst, n_wts, nodata)
    use, intrinsic :: iso_fortran_env
    implicit none
    integer ni_src, nj_src, ni_dst, nj_dst, n_wts, n
@@ -23,4 +23,4 @@
      endif
    enddo
 
-   end subroutine ez_applywgts
+   end subroutine georef_applywgts

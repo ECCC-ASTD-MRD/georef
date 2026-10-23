@@ -1,5 +1,5 @@
 
-      subroutine ez8_irgdint_3(zo,px,py,npts,z,ni,i1,i2,j1,j2,ax,ay,cx,cy,wrap,nodata)
+      subroutine georef_irgdint_3(zo,px,py,npts,z,ni,i1,i2,j1,j2,ax,ay,cx,cy,wrap,nodata)
       implicit none
 !*******
 !     Auteur: Y.Chartier, drpn

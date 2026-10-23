@@ -1,4 +1,4 @@
-   subroutine lorenzo_mask_fill(fld, masque, ni, nj, methode)
+   subroutine georef_lorenzo_mask_fill(fld, masque, ni, nj, methode)
    implicit none
 
    integer ni,nj,methode
@@ -79,4 +79,4 @@
       enddo
    end select
    return
-   end subroutine lorenzo_mask_fill
+   end subroutine georef_lorenzo_mask_fill

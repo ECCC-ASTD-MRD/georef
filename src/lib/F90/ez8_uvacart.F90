@@ -2,7 +2,7 @@
 !                 the components
 
 !
-      SUBROUTINE EZ8_UVACART( XYZ, U, V, LON, LAT, NI, NJ)
+      SUBROUTINE georef_UVACART( XYZ, U, V, LON, LAT, NI, NJ)
       implicit none
       INTEGER NI, NJ 
       REAL  U(NI,NJ), V(NI,NJ)

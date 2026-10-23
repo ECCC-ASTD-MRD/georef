@@ -1,4 +1,4 @@
-      subroutine ez8_lambllfxy99(lat,lon,x,y,n,latin1,latin2,yaxislat,yaxislon)
+      subroutine georef_lambllfxy99(lat,lon,x,y,n,latin1,latin2,yaxislat,yaxislon)
       implicit none
       integer n
       real(kind=8) x(n),y(n),lat(n),lon(n)

@@ -1,4 +1,4 @@
-   subroutine ez_calcxy_y(wts, idxs, x, y, gdout_lat, gdout_lon, gdin_lat, gdin_lon, &
+   subroutine georef_calcxy_y(wts, idxs, x, y, gdout_lat, gdout_lon, gdin_lat, gdin_lon, &
       masque, ni_src, nj_src, ni_dst, nj_dst, num_wts)
    implicit none
 
@@ -92,5 +92,5 @@
    enddo
 
    return
-   end subroutine ez_calcxy_y
+   end subroutine georef_calcxy_y
 

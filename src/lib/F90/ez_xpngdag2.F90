@@ -1,4 +1,4 @@
-subroutine ez_xpngdag2(zout, zi, ni, nj, j1, j2, hem, symetrie)
+subroutine georef_xpngdag2(zout, zi, ni, nj, j1, j2, hem, symetrie)
     implicit none
 #include "qqqpar.inc"
 

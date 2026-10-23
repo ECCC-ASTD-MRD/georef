@@ -1,7 +1,7 @@
 !> Calculates the zeroes of the ordinary legendre polynomial of order n,  i.e. define gaussian grid
 !> Radian to degree conversion factor
 
-subroutine dgauss8 (n, roots, kase)
+subroutine georef_dgauss (n, roots, kase)
     use, intrinsic :: iso_fortran_env
     implicit none
 

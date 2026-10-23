@@ -146,28 +146,28 @@ int32_t GeoRef_InterpFinally(
             switch (Opt->Interp) {
                 case IR_NEAREST:
                 if (!GSet) {
-                    f77name(ez8_rgdint_0)(zout, x, y, &npts, zin, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &Opt->NoData);
+                    f77name(georef_rgdint_0)(zout, x, y, &npts, zin, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &Opt->NoData);
                 } else {
                     if (GeoRef_SetEmptyIndex(GSet)) {
-                        f77name(ez8_rgd_index_0)(GSet->Index, x, y, &npts, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2);
+                        f77name(georef_rgd_index_0)(GSet->Index, x, y, &npts, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2);
                     }
-                    f77name(ez8_apply_0)(GSet->Index, zout, &npts, zin, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &Opt->NoData);
+                    f77name(georef_apply_0)(GSet->Index, zout, &npts, zin, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &Opt->NoData);
                 }
                 break;
 
                 case IR_LINEAR:
                 if (!GSet) {
-                    f77name(ez8_irgdint_1)(zout, x, y, &npts, zin, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, RefFrom->AX, RefFrom->AY, &RefFrom->Extension, &Opt->NoData);
+                    f77name(georef_irgdint_1)(zout, x, y, &npts, zin, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, RefFrom->AX, RefFrom->AY, &RefFrom->Extension, &Opt->NoData);
                 } else {
                     if (GeoRef_SetEmptyIndex(GSet)) {
-                        f77name(ez8_irgd_index_1)(GSet->Index, x, y, &npts, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, RefFrom->AX, RefFrom->AY, &RefFrom->Extension);
+                        f77name(georef_irgd_index_1)(GSet->Index, x, y, &npts, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, RefFrom->AX, RefFrom->AY, &RefFrom->Extension);
                     }
-                    f77name(ez8_apply_1)(GSet->Index, zout, &npts, zin, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &Opt->NoData);
+                    f77name(georef_apply_1)(GSet->Index, zout, &npts, zin, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &Opt->NoData);
                 }
                 break;
 
                 case IR_CUBIC:
-                    f77name(ez8_irgdint_3)(zout, x, y, &npts, zin, &RefFrom->NX, &RefFrom->i1, &RefFrom->i2, &RefFrom->j1, &RefFrom->j2, RefFrom->AX, RefFrom->AY, RefFrom->NCX, RefFrom->NCY, &RefFrom->Extension, &Opt->NoData);
+                    f77name(georef_irgdint_3)(zout, x, y, &npts, zin, &RefFrom->NX, &RefFrom->i1, &RefFrom->i2, &RefFrom->j1, &RefFrom->j2, RefFrom->AX, RefFrom->AY, RefFrom->NCX, RefFrom->NCY, &RefFrom->Extension, &Opt->NoData);
                    break;
 
                 default:
@@ -180,13 +180,13 @@ int32_t GeoRef_InterpFinally(
         case 'Y':
             if (RefFrom->NX > 1 && RefFrom->NY > 1 && Opt->Interp==IR_LINEAR) {
                 int32_t un = 1;
-                f77name(ez8_rgdint_1)(zout, x, y, &npts, zin, &RefFrom->NX, &un, &RefFrom->NY, 0, &Opt->NoData);
+                f77name(georef_rgdint_1)(zout, x, y, &npts, zin, &RefFrom->NX, &un, &RefFrom->NY, 0, &Opt->NoData);
             } else {
                 if (!GSet) {
                     Lib_Log(APP_LIBGEOREF, APP_ERROR, "%s: GeoSet not defined\n", __func__);
                     return -1;
                 }
-                f77name(ez_applywgts)(zout, GSet->wts, GSet->idx, zin, GSet->mask, &RefFrom->NX, &RefFrom->NY, &RefTo->NX, &RefTo->NY, &(GSet->n_wts), &Opt->NoData);
+                f77name(georef_applywgts)(zout, GSet->wts, GSet->idx, zin, GSet->mask, &RefFrom->NX, &RefFrom->NY, &RefTo->NX, &RefTo->NY, &(GSet->n_wts), &Opt->NoData);
             }
             break;
         
@@ -218,34 +218,34 @@ int32_t GeoRef_InterpFinally(
             switch (Opt->Interp) {
                 case IR_NEAREST:
                     if (!GSet) {
-                        f77name(ez8_rgdint_0)(zout, x, y, &npts, zin, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &Opt->NoData);
+                        f77name(georef_rgdint_0)(zout, x, y, &npts, zin, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &Opt->NoData);
                     } else {
                         if (GeoRef_SetEmptyIndex(GSet)) {
-                            f77name(ez8_rgd_index_0)(GSet->Index, x, y, &npts, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2);
+                            f77name(georef_rgd_index_0)(GSet->Index, x, y, &npts, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2);
                         }
-                        f77name(ez8_apply_0)(GSet->Index, zout, &npts, zin, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &Opt->NoData);
+                        f77name(georef_apply_0)(GSet->Index, zout, &npts, zin, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &Opt->NoData);
                     }
                     break;
 
                 case IR_LINEAR:
                     if (!GSet) {
-                        f77name(ez8_rgdint_1)(zout, x, y, &npts, zin, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &RefFrom->Extension, &Opt->NoData);
+                        f77name(georef_rgdint_1)(zout, x, y, &npts, zin, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &RefFrom->Extension, &Opt->NoData);
                     } else {
                         if (GeoRef_SetEmptyIndex(GSet)) {
-                            f77name(ez8_rgd_index_1)(GSet->Index, x, y, &npts, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &RefFrom->Extension);
+                            f77name(georef_rgd_index_1)(GSet->Index, x, y, &npts, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &RefFrom->Extension);
                         }
-                        f77name(ez8_apply_1)(GSet->Index, zout, &npts, zin, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &Opt->NoData);
+                        f77name(georef_apply_1)(GSet->Index, zout, &npts, zin, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &Opt->NoData);
                     }
                     break;
 
                 case IR_CUBIC:
                     if (!GSet) {
-                        f77name(ez8_rgdint_3)(zout, x, y, &npts, zin, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &RefFrom->Extension, &Opt->NoData);
+                        f77name(georef_rgdint_3)(zout, x, y, &npts, zin, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &RefFrom->Extension, &Opt->NoData);
                     } else {
                         if (GeoRef_SetEmptyIndex(GSet)) {
-                            f77name(ez8_rgd_index_3)(GSet->Index, x, y, &npts, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &RefFrom->Extension);
+                            f77name(georef_rgd_index_3)(GSet->Index, x, y, &npts, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &RefFrom->Extension);
                         }
-                        f77name(ez8_apply_3)(GSet->Index, zout, &npts, zin, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &Opt->NoData);
+                        f77name(georef_apply_3)(GSet->Index, zout, &npts, zin, &RefFrom->NX, &RefFrom->j1, &RefFrom->j2, &Opt->NoData);
                     }
                     break;
 

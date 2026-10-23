@@ -1,4 +1,4 @@
-      subroutine ez_fillnpole(zout, zin, ni, j1, j2, valpole)
+      subroutine georef_fillnpole(zout, zin, ni, j1, j2, valpole)
       implicit none
 
       integer ni,j,i,j1, j2

@@ -1,4 +1,4 @@
-      SUBROUTINE ez8_CARTAUV(U, V, UVCART, LON, LAT, NI, NJ)
+      SUBROUTINE georef_CARTAUV(U, V, UVCART, LON, LAT, NI, NJ)
       implicit none
       INTEGER NI, NJ 
       REAL    U(NI,NJ), V(NI,NJ)

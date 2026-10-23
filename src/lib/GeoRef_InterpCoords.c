@@ -8,7 +8,7 @@ void  GeoRef_RotateXY(double *Lat,double *Lon,double *X,double *Y,int32_t npts,f
    int32_t n;
    float   r[3][3],ri[3][3];
 
-   f77name(ez_crot)((float*)r,(float*)ri,&xlon1,&xlat1,&xlon2,&xlat2);
+   f77name(georef_crot)((float*)r,(float*)ri,&xlon1,&xlat1,&xlon2,&xlat2);
 
    #pragma omp parallel for default(none) private(n,latr,lonr,cosdar,cart,carot) shared(r,npts,Lat,Lon,X,Y)
    for(n=0;n<npts;n++) {
@@ -35,7 +35,7 @@ void  GeoRef_RotateInvertXY(double *Lat,double *Lon,double *X,double *Y,int32_t 
    double cart[3],carot[3],latr,lonr,cosdar;
    float r[3][3],ri[3][3];
 
-   f77name(ez_crot)((float*)r,(float*)ri,&xlon1,&xlat1,&xlon2,&xlat2);
+   f77name(georef_crot)((float*)r,(float*)ri,&xlon1,&xlat1,&xlon2,&xlat2);
 
    int32_t n;
    #pragma omp parallel for default(none) private(n,latr,lonr,cosdar,cart,carot) shared(ri,npts,Lat,Lon,X,Y)
@@ -67,13 +67,13 @@ int32_t GeoRef_LL2GREF(TGeoRef *Ref,double *X,double *Y,double *Lat,double *Lon,
       case 'N':
          f77name(cigaxg)(Ref->RPNHeadExt.grref,&pi,&pj,&d60,&dgrw,&Ref->RPNHeadExt.igref1,&Ref->RPNHeadExt.igref2,&Ref->RPNHeadExt.igref3,&Ref->RPNHeadExt.igref4,1);
          hemi=GRID_NORTH;
-         f77name(ez8_vxyfll)(X,Y,Lat,Lon,&Nb,&d60,&dgrw,&pi,&pj,&hemi);
+         f77name(georef_vxyfll)(X,Y,Lat,Lon,&Nb,&d60,&dgrw,&pi,&pj,&hemi);
          break;
 
       case 'S':
          f77name(cigaxg)(Ref->RPNHeadExt.grref,&pi,&pj,&d60,&dgrw,&Ref->RPNHeadExt.igref1,&Ref->RPNHeadExt.igref2,&Ref->RPNHeadExt.igref3,&Ref->RPNHeadExt.igref4,1);
          hemi=GRID_SOUTH;
-         f77name(ez8_vxyfll)(X,Y,Lat,Lon,&Nb,&d60,&dgrw,&pi,&pj,&hemi);
+         f77name(georef_vxyfll)(X,Y,Lat,Lon,&Nb,&d60,&dgrw,&pi,&pj,&hemi);
          break;
 
       case 'L':

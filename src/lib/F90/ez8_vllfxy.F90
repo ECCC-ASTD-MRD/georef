@@ -1,5 +1,5 @@
 !> Computes the grid co-ordinates of a point
-subroutine ez8_vllfxy(dlat, dlon, x, y, ni, nj, d60, dgrw, pi, pj, nhem)
+subroutine georef_vllfxy(dlat, dlon, x, y, ni, nj, d60, dgrw, pi, pj, nhem)
     use iso_fortran_env
     implicit none
 

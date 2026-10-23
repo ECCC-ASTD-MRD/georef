@@ -18,7 +18,7 @@ int32_t GeoRef_XY2LL_NS(TGeoRef *Ref,double *Lat,double *Lon,double *X,double *Y
    
    int32_t un=1;
 
-   f77name(ez8_vllfxy)(Lat,Lon,X,Y,&Nb,&un,&Ref->RPNHeadExt.xg3,&Ref->RPNHeadExt.xg4,&Ref->RPNHeadExt.xg1,&Ref->RPNHeadExt.xg2,&Ref->Hemi);
+   f77name(georef_vllfxy)(Lat,Lon,X,Y,&Nb,&un,&Ref->RPNHeadExt.xg3,&Ref->RPNHeadExt.xg4,&Ref->RPNHeadExt.xg1,&Ref->RPNHeadExt.xg2,&Ref->Hemi);
 
    return(0);
 }
@@ -40,7 +40,7 @@ int32_t GeoRef_LL2XY_NS(TGeoRef *Ref,double *X,double *Y,double *Lat,double *Lon
    float  pi,pj,dgrw,d60;   
 
    f77name(cigaxg)(Ref->GRTYP,&pi,&pj,&d60,&dgrw,&Ref->RPNHead.ig1,&Ref->RPNHead.ig2,&Ref->RPNHead.ig3,&Ref->RPNHead.ig4,1);
-   f77name(ez8_vxyfll)(X,Y,Lat,Lon,&Nb,&d60,&dgrw,&pi,&pj,&Ref->Hemi);
+   f77name(georef_vxyfll)(X,Y,Lat,Lon,&Nb,&d60,&dgrw,&pi,&pj,&Ref->Hemi);
  
    return(0);
 }
