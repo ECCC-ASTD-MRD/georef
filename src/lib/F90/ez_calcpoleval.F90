@@ -1,4 +1,4 @@
-      subroutine ez_calcpoleval(poleval, z, ni, ax, grtyp, grref)
+      subroutine georef_calcpoleval(poleval, z, ni, ax, grtyp, grref)
       implicit none
       
       integer ni

@@ -1,4 +1,4 @@
-subroutine ez8_testprojt
+subroutine georef_testprojt
     use iso_fortran_env
     implicit none
 
@@ -23,7 +23,7 @@ subroutine ez8_testprojt
         enddo
     enddo
 
-    call ez8_vtxyfll(x, y, tlat, tlon, clat, clon, d60, dgrw, ni, nj, 25)
+    call georef_vtxyfll(x, y, tlat, tlon, clat, clon, d60, dgrw, ni, nj, 25)
 
     do j=1, 5
         do i=1, 5
@@ -33,7 +33,7 @@ subroutine ez8_testprojt
 
     print *, '***************************************************'
 
-    call ez8_vtllfxy(tlat2, tlon2, x, y, clat, clon, d60, dgrw, ni, nj, 25)
+    call georef_vtllfxy(tlat2, tlon2, x, y, clat, clon, d60, dgrw, ni, nj, 25)
 
     do j=1, 5
         do i=1, 5
@@ -45,7 +45,7 @@ subroutine ez8_testprojt
 end
 
 
-subroutine ez8_vtxyfll(x, y, lat, lon, clat, clon, d60, dgrw, ni, nj, n)
+subroutine georef_vtxyfll(x, y, lat, lon, clat, clon, d60, dgrw, ni, nj, n)
     use iso_fortran_env
     implicit none
 
@@ -76,7 +76,7 @@ subroutine ez8_vtxyfll(x, y, lat, lon, clat, clon, d60, dgrw, ni, nj, n)
 end
 
 
-subroutine ez8_vtllfxy(lat, lon, x, y, clat, clon, d60, dgrw, ni, nj, n)
+subroutine georef_vtllfxy(lat, lon, x, y, clat, clon, d60, dgrw, ni, nj, n)
     use iso_fortran_env
     implicit none
 

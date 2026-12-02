@@ -1,4 +1,4 @@
-subroutine ez8_rgdint_0(zo, px, py, npts, z, ni, j1, j2, nodata)
+subroutine georef_rgdint_0(zo, px, py, npts, z, ni, j1, j2, nodata)
     use iso_fortran_env
     implicit none
 
@@ -19,7 +19,7 @@ subroutine ez8_rgdint_0(zo, px, py, npts, z, ni, j1, j2, nodata)
 end
 
 
-subroutine ez8_rgd_index_0(idx, px, py, npts, ni, j1, j2)
+subroutine georef_rgd_index_0(idx, px, py, npts, ni, j1, j2)
     use iso_fortran_env
     implicit none
 
@@ -37,7 +37,7 @@ subroutine ez8_rgd_index_0(idx, px, py, npts, ni, j1, j2)
 end
 
 
-subroutine ez8_apply_0(idx, zo, npts, z, ni, j1, j2, nodata)
+subroutine georef_apply_0(idx, zo, npts, z, ni, j1, j2, nodata)
     use iso_fortran_env
     implicit none
 

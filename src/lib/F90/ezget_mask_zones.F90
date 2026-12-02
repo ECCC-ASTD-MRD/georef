@@ -1,4 +1,4 @@
-   subroutine qqq_ezget_mask_zones(mask_zones, x, y, ni_out, nj_out, mask_in, ni_in, nj_in)
+   subroutine georef_qqq_ezget_mask_zones(mask_zones, x, y, ni_out, nj_out, mask_in, ni_in, nj_in)
    implicit none
 
    integer :: ni_out, nj_out, ni_in, nj_in
@@ -56,9 +56,9 @@
    enddo
 
 
-   end subroutine qqq_ezget_mask_zones
+   end subroutine georef_qqq_ezget_mask_zones
 
-   subroutine qqq_ezsint_mask(mask_out, x, y, ni_out, nj_out, mask_in, ni_in, nj_in,mode)
+   subroutine georef_qqq_ezsint_mask(mask_out, x, y, ni_out, nj_out, mask_in, ni_in, nj_in,mode)
    implicit none
 
    integer :: ni_out, nj_out, ni_in, nj_in, mode
@@ -97,4 +97,4 @@
       enddo
    endif
 
-   end subroutine qqq_ezsint_mask
+   end subroutine georef_qqq_ezsint_mask

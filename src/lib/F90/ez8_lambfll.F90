@@ -1,4 +1,4 @@
-      subroutine ez8_lambfll(x,y,xlat,xlon,npts,grtyp,ig1,ig2,ig3,ig4)
+      subroutine georef_lambfll(x,y,xlat,xlon,npts,grtyp,ig1,ig2,ig3,ig4)
       implicit none
       integer npts
       character grtyp
@@ -35,9 +35,9 @@
             dx       = xg(3)*1000.0
             dy       = xg(4)*1000.0
 
-            call ez8_lambxyfll99(x11,y11,xlat11,xlon11,1,            latin1,latin2,yaxislat,yaxislon)
+            call georef_lambxyfll99(x11,y11,xlat11,xlon11,1,            latin1,latin2,yaxislat,yaxislon)
 
-            call ez8_lambxyfll99(x,y,xlat,xlon,npts,            latin1,latin2,yaxislat,yaxislon)
+            call georef_lambxyfll99(x,y,xlat,xlon,npts,            latin1,latin2,yaxislat,yaxislon)
             do i=1,npts
                x(i) = 1.0 + (x(i) - x11)/dx
                y(i) = 1.0 + (y(i) - y11)/dy

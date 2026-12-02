@@ -1,5 +1,5 @@
 !> Compute the latitudes of gaussian grid
-subroutine ez_glat(latroots, groots, nj, hem)
+subroutine georef_glat(latroots, groots, nj, hem)
     use iso_fortran_env
     implicit none
 
@@ -11,7 +11,7 @@ subroutine ez_glat(latroots, groots, nj, hem)
 #include "qqqpar.inc"
 #include "pi.inc"
 
-    external dgauss
+    external georef_dgauss
 
     integer :: j, npoly
     real :: temp
@@ -21,7 +21,7 @@ subroutine ez_glat(latroots, groots, nj, hem)
     else
         npoly = nj
     endif
-    call dgauss8(npoly, groots, global)
+    call georef_dgauss(npoly, groots, global)
 
     do j = 1, npoly / 2
         temp = groots(j)

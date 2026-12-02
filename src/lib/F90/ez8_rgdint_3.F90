@@ -1,4 +1,4 @@
-      subroutine ez8_rgdint_3(zo,px,py,npts,z,ni,j1,j2,wrap,nodata)
+      subroutine georef_rgdint_3(zo,px,py,npts,z,ni,j1,j2,wrap,nodata)
 !*******
 !Auteur: Y.Chartier, drpn
 !        Fevrier 1991
@@ -95,7 +95,7 @@
       return
       end
 
-      subroutine ez8_rgd_index_3(index,px,py,npts,ni,j1,j2,wrap)
+      subroutine georef_rgd_index_3(index,px,py,npts,ni,j1,j2,wrap)
          implicit none
    
          integer       npts,ni,j1,j2,wrap
@@ -150,7 +150,7 @@
          return
          end
 
-         subroutine ez8_apply_3(index,zo,npts,z,ni,j1,j2,nodata)
+         subroutine georef_apply_3(index,zo,npts,z,ni,j1,j2,nodata)
             implicit none
             
             integer       npts,ni,j1,j2,i,j,n,iplus1,jplus1,imoins1,jmoins1,iplus2,jplus2

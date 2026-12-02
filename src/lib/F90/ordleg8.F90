@@ -2,7 +2,7 @@
 
 
 !> Subset of belousovs algorithm used to calculate ordinary legendre polynomials
-subroutine ordleg8(sx, coa, ir)
+subroutine georef_ordleg8(sx, coa, ir)
     use, intrinsic :: iso_fortran_env
     implicit none
 

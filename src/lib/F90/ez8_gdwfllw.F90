@@ -1,4 +1,4 @@
-      subroutine ez8_gdwfllw(z1,z2,xlon,li,lj,grtyp,ig1,ig2,ig3,ig4)
+      subroutine georef_gdwfllw(z1,z2,xlon,li,lj,grtyp,ig1,ig2,ig3,ig4)
       implicit none
       integer li,lj
       real z1(li,lj), z2(li,lj)
@@ -62,7 +62,7 @@
 
 !     les #define qui suivent rendent le code plus lisible
       if (grtyp .eq. '!') then
-         call ez8_lamb_gdwfllw(z1,z2,xlon,li,lj,grtyp,ig1,ig2,ig3,ig4,x1,y1,lat)
+         call georef_lamb_gdwfllw(z1,z2,xlon,li,lj,grtyp,ig1,ig2,ig3,ig4,x1,y1,lat)
       endif
 
       if (grtyp .eq. 'N') then

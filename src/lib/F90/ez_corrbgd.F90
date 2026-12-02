@@ -1,5 +1,5 @@
 
-      subroutine ez_corrbgd(zout, ni,nj, hem)
+      subroutine georef_corrbgd(zout, ni,nj, hem)
       implicit none
       integer ni,nj,hem
       real zout(ni,nj)

@@ -1,5 +1,5 @@
 !> Convert from grid wind components to std meteorological speed and direction
-subroutine ez8_llwfgdw(z1, z2, xlon, li, lj, grtyp, ig1, ig2, ig3, ig4)
+subroutine georef_llwfgdw(z1, z2, xlon, li, lj, grtyp, ig1, ig2, ig3, ig4)
     use iso_fortran_env
     implicit none
 
@@ -37,7 +37,7 @@ subroutine ez8_llwfgdw(z1, z2, xlon, li, lj, grtyp, ig1, ig2, ig3, ig4)
 #define dir  z2
 
     if (grtyp .eq. '!') then
-        call ez8_lamb_llwfgdw(uu, vv, xlon, li, lj, grtyp, ig1, ig2, ig3, ig4, x1, y1, lat)
+        call georef_lamb_llwfgdw(uu, vv, xlon, li, lj, grtyp, ig1, ig2, ig3, ig4, x1, y1, lat)
         return
     endif
 

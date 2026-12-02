@@ -54,7 +54,7 @@ int32_t GeoRef_XY2LL_Z(TGeoRef *Ref,double *Lat,double *Lon,double *X,double *Y,
 
       case 'S':
       case 'N':
-         f77name(ez8_vllfxy)(Lat,Lon,tmpx,tmpy,&Nb,&un,&Ref->RPNHeadExt.xgref3,&Ref->RPNHeadExt.xgref4,&Ref->RPNHeadExt.xgref1,&Ref->RPNHeadExt.xgref2,&Ref->Hemi);
+         f77name(georef_vllfxy)(Lat,Lon,tmpx,tmpy,&Nb,&un,&Ref->RPNHeadExt.xgref3,&Ref->RPNHeadExt.xgref4,&Ref->RPNHeadExt.xgref1,&Ref->RPNHeadExt.xgref2,&Ref->Hemi);
          break;
 
       case 'L':

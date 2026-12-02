@@ -1,4 +1,4 @@
-      subroutine ez8_rgdint_3_wnnc(zo,px,py,npts,z,ni,j1,j2,wrap)
+      subroutine georef_rgdint_3_wnnc(zo,px,py,npts,z,ni,j1,j2,wrap)
 !*******
 !Auteur: Y.Chartier, drpn
 !        Fevrier 1991

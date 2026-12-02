@@ -1,5 +1,5 @@
 !> Compute the grid co-ordinates measured from the pole of a point, given the latitude and longitude in degrees
-subroutine ez8_vxyfll(x, y, dlat, dlon, npts, d60, dgrw, pi, pj, nhem)
+subroutine georef_vxyfll(x, y, dlat, dlon, npts, d60, dgrw, pi, pj, nhem)
     use iso_fortran_env
     implicit none
 

@@ -173,7 +173,7 @@ int32_t GeoFunc_RadialIntersect(TCoord C1, TCoord C2, double CRS13, double CRS23
 }
 
 //TODO: include following ezscint funcs into GeoFunc logic 
-void c_ez_calcdist2(double *distance, float lat1, float lon1, float lat2, float lon2)
+void c_georef_ezcalcdist2(double *distance, float lat1, float lon1, float lat2, float lon2)
 {
    double degre_a_radian;
    double radlat1, radlat2, radlon1, radlon2;
@@ -199,7 +199,7 @@ void c_ez_calcdist2(double *distance, float lat1, float lon1, float lat2, float 
 /*   *distance = (float)(earth_radius*acos(cos(radlat1)*cos(radlat2)*cos(radlon1-radlon2)+sin(radlat1)*sin(radlat2)));*/
 }
 /*
-  c_ez_calcarea :
+  c_georef_ezcalcarea :
    This function computes the area of the solid rectangle formed by  2 latlon points on the sphere.
    Source of the formula : http://mathworld.wolfram.com/GreatCircle.html
                            http://mathworld.wolfram.com/SphericalTrigonometry.html
@@ -238,7 +238,7 @@ void c_ez_calcdist2(double *distance, float lat1, float lon1, float lat2, float 
 
 
 
-void c_ez_calcarea_rect(float *area, float lat1, float lon1, float lat2, float lon2)
+void c_georef_ezcalcarea_rect(float *area, float lat1, float lon1, float lat2, float lon2)
 {
    double degre_a_radian;
    double radlat1, radlat2, radlon1, radlon2;
@@ -289,7 +289,7 @@ void c_ez_calcarea_rect(float *area, float lat1, float lon1, float lat2, float l
 
 
 
-void c_ez_calcarea(float *area, float lats[], float lons[])
+void c_georef_ezcalcarea(float *area, float lats[], float lons[])
 {
    double degre_a_radian;
    double radlat[4], radlon[4];
@@ -345,7 +345,7 @@ void c_ez_calcarea(float *area, float lats[], float lons[])
 
 }
 
-void c_ez_calcarea2(double *area, float lats[], float lons[])
+void c_georef_ezcalcarea2(double *area, float lats[], float lons[])
 {
    const double earth_radius = 6370997.;
    double seg_a, seg_b, seg_c, seg_d, seg_e;
@@ -362,11 +362,11 @@ void c_ez_calcarea2(double *area, float lats[], float lons[])
 
    /* These computations have not been optimized */
 
-   c_ez_calcdist2(&seg_a, lats[0], lons[0], lats[1], lons[1]);
-   c_ez_calcdist2(&seg_b, lats[1], lons[1], lats[2], lons[2]);
-   c_ez_calcdist2(&seg_c, lats[0], lons[0], lats[2], lons[2]);
-   c_ez_calcdist2(&seg_d, lats[2], lons[2], lats[3], lons[3]);
-   c_ez_calcdist2(&seg_e, lats[3], lons[3], lats[0], lons[0]);
+   c_georef_ezcalcdist2(&seg_a, lats[0], lons[0], lats[1], lons[1]);
+   c_georef_ezcalcdist2(&seg_b, lats[1], lons[1], lats[2], lons[2]);
+   c_georef_ezcalcdist2(&seg_c, lats[0], lons[0], lats[2], lons[2]);
+   c_georef_ezcalcdist2(&seg_d, lats[2], lons[2], lats[3], lons[3]);
+   c_georef_ezcalcdist2(&seg_e, lats[3], lons[3], lats[0], lons[0]);
 /*
    printf("seg_a:%f seg_b:%f seg_c:%f seg_d:%f seg_e:%f\n", seg_a, seg_b, seg_c, seg_d, seg_e);
 */

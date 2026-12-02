@@ -1,4 +1,4 @@
-subroutine ez8_mxm(a,nar,b,nac,c,nbc)
+subroutine georef_mxm(a,nar,b,nac,c,nbc)
 
       integer nar,nac,nbc,i,j,k
       real a(nar,1)

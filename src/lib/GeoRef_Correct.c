@@ -34,8 +34,8 @@ int32_t GeoRef_CorrValNorth(TGeoSet *Set,float *zout,float *zin) {
 
       temp = (float *) malloc(4 * ni * sizeof(float));
       vals = (float *) malloc(npts * sizeof(float));
-      f77name(ez_calcpoleval)(&poleval,&zin[(nj-1)*ni],&ni,reffrom->AX,reffrom->GRTYP,reffrom->RPNHeadExt.grref,1,1);
-      f77name(ez_fillnpole)(temp, zin, &ni, &(reffrom->j1), &(reffrom->j2), &poleval);
+      f77name(georef_calcpoleval)(&poleval,&zin[(nj-1)*ni],&ni,reffrom->AX,reffrom->GRTYP,reffrom->RPNHeadExt.grref,1,1);
+      f77name(georef_fillnpole)(temp, zin, &ni, &(reffrom->j1), &(reffrom->j2), &poleval);
       
       switch (Set->Opt.Interp) {
          case IR_CUBIC:
@@ -52,17 +52,17 @@ int32_t GeoRef_CorrValNorth(TGeoSet *Set,float *zout,float *zin) {
                      ay[1] = reffrom->AY[reffrom->j2-3];
                      ay[2] = reffrom->AY[reffrom->j2-2];
                      ay[3] = reffrom->AY[reffrom->j2-1];
-                     f77name(ez8_irgdint_3_wnnc)(vals,Set->zones[GRID_NORTH].x, Set->zones[GRID_NORTH].y,&npts,temp,&ni, &j1, &j2,reffrom->AX, ay, &(reffrom->Extension));
+                     f77name(georef_irgdint_3_wnnc)(vals,Set->zones[GRID_NORTH].x, Set->zones[GRID_NORTH].y,&npts,temp,&ni, &j1, &j2,reffrom->AX, ay, &(reffrom->Extension));
                   } else {
                      ay[0] = reffrom->AY[reffrom->j2-3];
                      ay[1] = reffrom->AY[reffrom->j2-2];
                      ay[2] = reffrom->AY[reffrom->j2-1];
                      ay[3] = 90.0;
-                     f77name(ez8_irgdint_3_wnnc)(vals,Set->zones[GRID_NORTH].x,Set->zones[GRID_NORTH].y,&npts,temp,&ni, &j1, &j2,reffrom->AX, ay, &(reffrom->Extension));
+                     f77name(georef_irgdint_3_wnnc)(vals,Set->zones[GRID_NORTH].x,Set->zones[GRID_NORTH].y,&npts,temp,&ni, &j1, &j2,reffrom->AX, ay, &(reffrom->Extension));
                   }
 	               break;
 	             default:
-	                f77name(ez8_rgdint_3)(vals,Set->zones[GRID_NORTH].x,Set->zones[GRID_NORTH].y,&npts,temp,&ni, &j1, &j2, &(reffrom->Extension),&Set->Opt.NoData);
+	                f77name(georef_rgdint_3)(vals,Set->zones[GRID_NORTH].x,Set->zones[GRID_NORTH].y,&npts,temp,&ni, &j1, &j2, &(reffrom->Extension),&Set->Opt.NoData);
 	                break;
 	          }
    	        break;
@@ -72,7 +72,7 @@ int32_t GeoRef_CorrValNorth(TGeoSet *Set,float *zout,float *zin) {
 	          for (i=0; i < npts; i++) {
                temp_y[i] = Set->zones[GRID_NORTH].y[i] - (1.0 * (reffrom->j2-3));
 	          }
-	          f77name(ez8_rgdint_1)(vals,Set->zones[GRID_NORTH].x,temp_y,&npts,temp,&ni, &un, &quatre, &(reffrom->Extension),&Set->Opt.NoData);
+	          f77name(georef_rgdint_1)(vals,Set->zones[GRID_NORTH].x,temp_y,&npts,temp,&ni, &un, &quatre, &(reffrom->Extension),&Set->Opt.NoData);
 	          free(temp_y);
 	          break;
 
@@ -81,7 +81,7 @@ int32_t GeoRef_CorrValNorth(TGeoSet *Set,float *zout,float *zin) {
 	          for (i=0; i < npts; i++) {
 	             temp_y[i] = Set->zones[GRID_NORTH].y[i] - (1.0 * (reffrom->j2-3));
 	          }
-	          f77name(ez8_rgdint_0)(vals,Set->zones[GRID_NORTH].x,temp_y,&npts,temp,&ni, &un, &quatre,&Set->Opt.NoData);
+	          f77name(georef_rgdint_0)(vals,Set->zones[GRID_NORTH].x,temp_y,&npts,temp,&ni, &un, &quatre,&Set->Opt.NoData);
 	          free(temp_y);
 	          break;
       }
@@ -120,8 +120,8 @@ int32_t GeoRef_CorrValSouth(TGeoSet *Set,float *zout,float *zin) {
 
       temp = (float *) malloc(4 * ni * sizeof(float));
       vals = (float *) malloc(npts * sizeof(float));
-      f77name(ez_calcpoleval)(&vpolesud,zin,&ni,reffrom->AX,reffrom->GRTYP,reffrom->RPNHeadExt.grref,1,1);
-      f77name(ez_fillspole)(temp, zin, &ni, &reffrom->j1, &reffrom->j2, &vpolesud);
+      f77name(georef_calcpoleval)(&vpolesud,zin,&ni,reffrom->AX,reffrom->GRTYP,reffrom->RPNHeadExt.grref,1,1);
+      f77name(georef_fillspole)(temp, zin, &ni, &reffrom->j1, &reffrom->j2, &vpolesud);
 
       switch (Set->Opt.Interp) {
          case IR_CUBIC:
@@ -138,18 +138,18 @@ int32_t GeoRef_CorrValSouth(TGeoSet *Set,float *zout,float *zin) {
                      ay[1] = reffrom->AY[1];
                      ay[2] = reffrom->AY[2];
                      ay[3] = reffrom->AY[3];
-                     f77name(ez8_irgdint_3_wnnc)(vals,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,temp,&ni,&j1,&j2,reffrom->AX,ay,&reffrom->Extension);
+                     f77name(georef_irgdint_3_wnnc)(vals,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,temp,&ni,&j1,&j2,reffrom->AX,ay,&reffrom->Extension);
                   } else {
                      ay[0] = -90.0;
                      ay[1] = reffrom->AY[0];
                      ay[2] = reffrom->AY[1];
                      ay[3] = reffrom->AY[2];
-                     f77name(ez8_irgdint_3_wnnc)(vals,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,temp,&ni,&j1,&j2,reffrom->AX,ay,&reffrom->Extension);
+                     f77name(georef_irgdint_3_wnnc)(vals,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,temp,&ni,&j1,&j2,reffrom->AX,ay,&reffrom->Extension);
                   }
 	                break;
 
 	             default:
-	                f77name(ez8_rgdint_3)(vals,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,temp,&ni, &j1, &j2, &reffrom->Extension,&Set->Opt.NoData);
+	                f77name(georef_rgdint_3)(vals,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,temp,&ni, &j1, &j2, &reffrom->Extension,&Set->Opt.NoData);
 	                break;
 	          }
 	          break;
@@ -160,8 +160,8 @@ int32_t GeoRef_CorrValSouth(TGeoSet *Set,float *zout,float *zin) {
 	     {
 	     temp_y[i] = Set->zones[GRID_SOUTH].y[i] - (1.0*j1);
 	     }
-	   f77name(ez_rgdint_1_nw)(vals,Set->zones[GRID_SOUTH].x,temp_y,&npts,temp,&ni, &un, &quatre);*/
-   	        f77name(ez8_rgdint_1)(vals,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,temp,&ni, &j1, &j2,&reffrom->Extension,&Set->Opt.NoData);
+	   f77name(georef_rgdint_1_nw)(vals,Set->zones[GRID_SOUTH].x,temp_y,&npts,temp,&ni, &un, &quatre);*/
+   	        f77name(georef_rgdint_1)(vals,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,temp,&ni, &j1, &j2,&reffrom->Extension,&Set->Opt.NoData);
 	          free(temp_y);
 	          break;
 
@@ -171,7 +171,7 @@ int32_t GeoRef_CorrValSouth(TGeoSet *Set,float *zout,float *zin) {
 	     {
 	     temp_y[i] = Set->zones[GRID_SOUTH].y[i] - (1.0*j1);
 	     }*/
-	        f77name(ez8_rgdint_0)(vals,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,temp,&ni, &j1, &j2,&Set->Opt.NoData);
+	        f77name(georef_rgdint_0)(vals,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,temp,&ni, &j1, &j2,&Set->Opt.NoData);
 	        free(temp_y);
 	        break;
       }
@@ -216,13 +216,13 @@ int32_t GeoRef_CorrectValue(TGeoSet *Set,float *zout, float *zin) {
          if (!Set->Opt.VectorMode) {
             switch (Set->Opt.Extrap) {
                case ER_MAXIMUM:
-                  f77name(ez_aminmax)(&valmin,&valmax,zin,&(reffrom->NX),&nj);
+                  f77name(georef_aminmax)(&valmin,&valmax,zin,&(reffrom->NX),&nj);
                   fudgeval = valmax + 0.05 * (valmax - valmin);
                   Lib_Log(APP_LIBGEOREF,APP_DEBUG,"%s: Maximum: %f \n",__func__,fudgeval);
                   break;
 
                case ER_MINIMUM:
-                  f77name(ez_aminmax)(&valmin,&valmax,zin,&(reffrom->NX),&nj);
+                  f77name(georef_aminmax)(&valmin,&valmax,zin,&(reffrom->NX),&nj);
                   fudgeval = valmin - 0.05 * (valmax - valmin);
                   Lib_Log(APP_LIBGEOREF,APP_DEBUG,"%s: Minimum: %f \n",__func__,fudgeval);
                   break;
@@ -266,19 +266,19 @@ int32_t GeoRef_CorrectValue(TGeoSet *Set,float *zout, float *zin) {
 
    if (Set->zones[GRID_NORTH_POLE].npts > 0 || Set->zones[GRID_SOUTH_POLE].npts > 0) {
       if (reffrom->GRTYP[0] != 'W') {
-         f77name(ez_calcpoleval)(&vpolnor,&(zin[(nj-1)*reffrom->NX]),&(reffrom->NX),reffrom->AX,reffrom->GRTYP,reffrom->RPNHeadExt.grref,1,1);
+         f77name(georef_calcpoleval)(&vpolnor,&(zin[(nj-1)*reffrom->NX]),&(reffrom->NX),reffrom->AX,reffrom->GRTYP,reffrom->RPNHeadExt.grref,1,1);
          for (i=0; i < Set->zones[GRID_NORTH_POLE].npts; i++) {
 	          zout[Set->zones[GRID_NORTH_POLE].idx[i]] = vpolnor;
 	       }
 
-         f77name(ez_calcpoleval)(&vpolsud,zin,&(reffrom->NX),reffrom->AX,reffrom->GRTYP,reffrom->RPNHeadExt.grref,1,1);
+         f77name(georef_calcpoleval)(&vpolsud,zin,&(reffrom->NX),reffrom->AX,reffrom->GRTYP,reffrom->RPNHeadExt.grref,1,1);
          for (i=0; i < Set->zones[GRID_SOUTH_POLE].npts; i++) {
 	          zout[Set->zones[GRID_SOUTH_POLE].idx[i]] = vpolsud;
 	       }
       }
    }
    if ((reffrom->GRTYP[0] == 'Z' || reffrom->GRTYP[0] == '#') && reffrom->RPNHeadExt.grref[0] == 'E' && refto->GRTYP[0] == 'B') {
-      f77name(ez_corrbgd)(zout, &(refto->NX), &(refto->NY), &(refto->RPNHead.ig1));
+      f77name(georef_corrbgd)(zout, &(refto->NX), &(refto->NY), &(refto->RPNHead.ig1));
    }
 
    return(ierc);
@@ -340,8 +340,8 @@ int32_t GeoRef_CalcPolarWindNorth(TGeoRef *Ref,float *polar_uu_in,float *polar_v
    gdps = GeoRef_Create(ni, 1, grtypn, ig1n, ig2n, ig3n, ig4n, 0);
    GeoRef_WD2UV(gdps, polar_uu, polar_vv, polar_spd,  polar_wd, polar_lat, polar_lon, ni);
 
-   f77name(ez_calcpoleval)(&uupole,polar_uu,&ni,Ref->AX,Ref->GRTYP,Ref->RPNHeadExt.grref,1,1);
-   f77name(ez_calcpoleval)(&vvpole,polar_vv,&ni,Ref->AX,Ref->GRTYP,Ref->RPNHeadExt.grref,1,1);
+   f77name(georef_calcpoleval)(&uupole,polar_uu,&ni,Ref->AX,Ref->GRTYP,Ref->RPNHeadExt.grref,1,1);
+   f77name(georef_calcpoleval)(&vvpole,polar_vv,&ni,Ref->AX,Ref->GRTYP,Ref->RPNHeadExt.grref,1,1);
 
    quatrevingtdix = 90.0;
    zero = 0.0;
@@ -440,8 +440,8 @@ int32_t GeoRef_CalcPolarWindSouth(TGeoRef *Ref,float *polar_uu_in,float *polar_v
    gdps = GeoRef_Create(ni, 1, grtyps, ig1n, ig2n, ig3n, ig4n, 0);
    GeoRef_WD2UV(gdps, polar_uu, polar_vv, polar_spd,  polar_wd, polar_lat, polar_lon, ni);
 
-   f77name(ez_calcpoleval)(&uupole,polar_uu,&ni,Ref->AX,Ref->GRTYP,Ref->RPNHeadExt.grref,1,1);
-   f77name(ez_calcpoleval)(&vvpole,polar_vv,&ni,Ref->AX,Ref->GRTYP,Ref->RPNHeadExt.grref,1,1);
+   f77name(georef_calcpoleval)(&uupole,polar_uu,&ni,Ref->AX,Ref->GRTYP,Ref->RPNHeadExt.grref,1,1);
+   f77name(georef_calcpoleval)(&vvpole,polar_vv,&ni,Ref->AX,Ref->GRTYP,Ref->RPNHeadExt.grref,1,1);
 
    quatrevingtdix = -90.0;
    zero = 0.0;
@@ -526,13 +526,13 @@ int32_t GeoRef_CorrVecNorth(TGeoSet *Set,float *uuout,float *vvout,float *uuin,f
                 ay[1] = reffrom->AY[reffrom->j2-2];
                 ay[2] = reffrom->AY[reffrom->j2-1];
                 ay[3] = 90.0;
-	             f77name(ez8_irgdint_3_wnnc)(corr_uus,Set->zones[GRID_NORTH].x,Set->zones[GRID_NORTH].y,&npts,polar_uu_in,&ni,&j1,&j2,reffrom->AX,ay,&reffrom->Extension);
-	             f77name(ez8_irgdint_3_wnnc)(corr_vvs,Set->zones[GRID_NORTH].x,Set->zones[GRID_NORTH].y,&npts,polar_vv_in,&ni,&j1,&j2,reffrom->AX,ay,&reffrom->Extension);
+	             f77name(georef_irgdint_3_wnnc)(corr_uus,Set->zones[GRID_NORTH].x,Set->zones[GRID_NORTH].y,&npts,polar_uu_in,&ni,&j1,&j2,reffrom->AX,ay,&reffrom->Extension);
+	             f77name(georef_irgdint_3_wnnc)(corr_vvs,Set->zones[GRID_NORTH].x,Set->zones[GRID_NORTH].y,&npts,polar_vv_in,&ni,&j1,&j2,reffrom->AX,ay,&reffrom->Extension);
 	             break;
 
 	          default:
-	             f77name(ez8_rgdint_3)(corr_uus,Set->zones[GRID_NORTH].x,Set->zones[GRID_NORTH].y,&npts,polar_uu_in,&ni,&j1,&j2,&reffrom->Extension,&Set->Opt.NoData);
-	             f77name(ez8_rgdint_3)(corr_vvs,Set->zones[GRID_NORTH].x,Set->zones[GRID_NORTH].y,&npts,polar_vv_in,&ni,&j1,&j2,&reffrom->Extension,&Set->Opt.NoData);
+	             f77name(georef_rgdint_3)(corr_uus,Set->zones[GRID_NORTH].x,Set->zones[GRID_NORTH].y,&npts,polar_uu_in,&ni,&j1,&j2,&reffrom->Extension,&Set->Opt.NoData);
+	             f77name(georef_rgdint_3)(corr_vvs,Set->zones[GRID_NORTH].x,Set->zones[GRID_NORTH].y,&npts,polar_vv_in,&ni,&j1,&j2,&reffrom->Extension,&Set->Opt.NoData);
 	             break;
 	      }
 
@@ -541,8 +541,8 @@ int32_t GeoRef_CorrVecNorth(TGeoSet *Set,float *uuout,float *vvout,float *uuin,f
          for (i=0; i < npts; i++) {
             temp_y[i] = Set->zones[GRID_NORTH].y[i] - (1.0 * (reffrom->j2-3));
 	       }
-         f77name(ez8_rgdint_1)(corr_uus,Set->zones[GRID_NORTH].x,temp_y,&npts,polar_uu_in,&ni, &un, &quatre, &reffrom->Extension,&Set->Opt.NoData);
-         f77name(ez8_rgdint_1)(corr_vvs,Set->zones[GRID_NORTH].x,temp_y,&npts,polar_vv_in,&ni, &un, &quatre, &reffrom->Extension,&Set->Opt.NoData);
+         f77name(georef_rgdint_1)(corr_uus,Set->zones[GRID_NORTH].x,temp_y,&npts,polar_uu_in,&ni, &un, &quatre, &reffrom->Extension,&Set->Opt.NoData);
+         f77name(georef_rgdint_1)(corr_vvs,Set->zones[GRID_NORTH].x,temp_y,&npts,polar_vv_in,&ni, &un, &quatre, &reffrom->Extension,&Set->Opt.NoData);
          free(temp_y);
 
          break;
@@ -552,8 +552,8 @@ int32_t GeoRef_CorrVecNorth(TGeoSet *Set,float *uuout,float *vvout,float *uuin,f
          for (i=0; i < npts; i++) {
             temp_y[i] = Set->zones[GRID_NORTH].y[i] - (1.0 * (reffrom->j2-3));
 	      }
-         f77name(ez8_rgdint_0)(corr_uus,Set->zones[GRID_NORTH].x,temp_y,&npts,polar_uu_in,&ni, &un, &quatre,&Set->Opt.NoData);
-         f77name(ez8_rgdint_0)(corr_vvs,Set->zones[GRID_NORTH].x,temp_y,&npts,polar_vv_in,&ni, &un, &quatre,&Set->Opt.NoData);
+         f77name(georef_rgdint_0)(corr_uus,Set->zones[GRID_NORTH].x,temp_y,&npts,polar_uu_in,&ni, &un, &quatre,&Set->Opt.NoData);
+         f77name(georef_rgdint_0)(corr_vvs,Set->zones[GRID_NORTH].x,temp_y,&npts,polar_vv_in,&ni, &un, &quatre,&Set->Opt.NoData);
          free(temp_y);
          break;
    }
@@ -612,25 +612,25 @@ int32_t GeoRef_CorrVecSouth(TGeoSet *Set,float *uuout,float *vvout,float *uuin,f
                ay[1] = reffrom->AY[0];
                ay[2] = reffrom->AY[1];
                ay[3] = reffrom->AY[2];
-               f77name(ez8_irgdint_3_wnnc)(corr_uus,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,polar_uu_in,&ni,&j1,&j2,reffrom->AX,ay,&reffrom->Extension);
-               f77name(ez8_irgdint_3_wnnc)(corr_vvs,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,polar_vv_in,&ni,&j1,&j2,reffrom->AX,ay,&reffrom->Extension);
+               f77name(georef_irgdint_3_wnnc)(corr_uus,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,polar_uu_in,&ni,&j1,&j2,reffrom->AX,ay,&reffrom->Extension);
+               f77name(georef_irgdint_3_wnnc)(corr_vvs,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,polar_vv_in,&ni,&j1,&j2,reffrom->AX,ay,&reffrom->Extension);
                break;
 
             default:
-               f77name(ez8_rgdint_3)(corr_uus,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,polar_uu_in,&ni,&j1,&j2,&reffrom->Extension,&Set->Opt.NoData);
-               f77name(ez8_rgdint_3)(corr_vvs,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,polar_vv_in,&ni,&j1,&j2,&reffrom->Extension,&Set->Opt.NoData);
+               f77name(georef_rgdint_3)(corr_uus,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,polar_uu_in,&ni,&j1,&j2,&reffrom->Extension,&Set->Opt.NoData);
+               f77name(georef_rgdint_3)(corr_vvs,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,polar_vv_in,&ni,&j1,&j2,&reffrom->Extension,&Set->Opt.NoData);
                break;
             }
       break;
 
       case IR_LINEAR:
-         f77name(ez8_rgdint_1)(corr_uus,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,polar_uu_in,&ni,&j1,&j2,&reffrom->Extension,&Set->Opt.NoData);
-         f77name(ez8_rgdint_1)(corr_vvs,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,polar_vv_in,&ni,&j1,&j2,&reffrom->Extension,&Set->Opt.NoData);
+         f77name(georef_rgdint_1)(corr_uus,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,polar_uu_in,&ni,&j1,&j2,&reffrom->Extension,&Set->Opt.NoData);
+         f77name(georef_rgdint_1)(corr_vvs,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,polar_vv_in,&ni,&j1,&j2,&reffrom->Extension,&Set->Opt.NoData);
          break;
 
       case IR_NEAREST:
-         f77name(ez8_rgdint_0)(corr_uus,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,polar_uu_in,&ni,&j1,&j2,&Set->Opt.NoData);
-         f77name(ez8_rgdint_0)(corr_vvs,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,polar_vv_in,&ni,&j1,&j2,&Set->Opt.NoData);
+         f77name(georef_rgdint_0)(corr_uus,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,polar_uu_in,&ni,&j1,&j2,&Set->Opt.NoData);
+         f77name(georef_rgdint_0)(corr_vvs,Set->zones[GRID_SOUTH].x,Set->zones[GRID_SOUTH].y,&npts,polar_vv_in,&ni,&j1,&j2,&Set->Opt.NoData);
          break;
    }
 
