@@ -1,5 +1,13 @@
 # Georeference / Grid management and interpolation library
 
+# Table of Contents
+1. [Description](#description)
+2. [Documentation](#documentation)
+3. [Environment variables](#environment-variables)
+4. [Data Structures](#data-structures)
+5. [Example Usage](#example-usage)
+6. [Compilation](#compilation)
+
 ## Description
 
 This package provides C/Fortran/Python functions to project latitude/longitude coordinates to x/y grid space coordinates and vice-versa, get values at latitude/longitude or x/y coordinate values and interpolation from one grid to another.
@@ -16,6 +24,8 @@ Georef builds on the ezscint package by adding:
 
 ## Documentation 
 * Grid documentation can be found in the following directory: [Grids](doc/grids/README.md)
+* [Full documentation accessible from the Internet](https://hpfx.collab.science.gc.ca/~sixf000/doc/georef/)
+* [Full documentation accessible at ECCC](https://goc-dx-u3.science.gc.ca/~sixf000/doc/georef/)
 
 ## Environment variables
 
@@ -157,19 +167,20 @@ Georef builds on the ezscint package by adding:
 
 ## At CMC
 
-load the right [code-tools](https://gitlab.science.gc.ca/RPN-SI/code-tools) environment depending on the architecture you need from the env directory.
-This will load the specified compiler, cmake_rpn and the specific compiler parameters per platform
+Load the right environment, depending on the architecture you need.  This
+will load the specified compiler and its parameters, and set the
+`EC_CMAKE_MODULE_PATH` variable for the `cmake_rpn` modules.
 
-- Example for PPP6/SC6 and icelake specific architecture:
+- Example for ppp7/sc7 and graniterapids specific architecture:
 
 ```bash
-. r.load.dot mrd/rpn/code-tools/latest/env/rhel-8-icelake-64@inteloneapi-2025.1.0
+. r.load.dot mrd/rpn/code-tools/latest/env/rhel-9-graniterapids-64@inteloneapi-2025.1.0
 ```
 
-- Example for generic architecture on ppp6/SC6
+- Example for generic architecture on ppp7/sc7
 
 ```bash
-. r.load.dot mrd/rpn/code-tools/latest/env/rhel-8-amd64-64@inteloneapi-2025.1.0
+. r.load.dot mrd/rpn/code-tools/latest/env/rhel-9-amd64-64@inteloneapi-2025.1.0
 ```
 
 - Example for GNU on any architecture:
