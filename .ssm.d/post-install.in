@@ -14,11 +14,11 @@ loginPath=${profileDirPath}/${packageName}.csh
 rm -f ${profilePath} ${loginPath}
 mkdir -p ${profileDirPath}
 
-#cat > ${profilePath} << EOF
-#
-#EOF
+cat > ${profilePath} << EOF
+export ${packageName%%_*}_DIR="${packageHome}"
+EOF
 
-#cat > ${loginPath} << EOF
-#
-#EOF
+cat > ${loginPath} << EOF
+setenv ${packageName%%_*}_DIR "${packageHome}"
+EOF
 
